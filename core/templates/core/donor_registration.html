@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block content %}
+    <h2>Donor Registration</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+        <label>Age:</label><br>
+        <input type="number" name="age" required><br><br>
+        <label>Blood Group:</label><br>
+        <input type="text" name="blood_group" required placeholder="e.g. O+"><br><br>
+        <label>Organ to Donate:</label><br>
+        <input type="text" name="organ" required placeholder="e.g. Kidney"><br><br>
+        <button type="submit">Register Donor</button>
+    </form>
+{% endblock %}

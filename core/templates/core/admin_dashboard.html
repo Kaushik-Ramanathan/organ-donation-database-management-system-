@@ -1,0 +1,52 @@
+{% extends 'core/base.html' %}
+{% block content %}
+    <h2>Admin Dashboard</h2>
+
+    <h3>Matches Found</h3>
+    {% if matches %}
+        <table border="1" cellpadding="10" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Recipient Name</th>
+                    <th>Organ</th>
+                    <th>Blood Group</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in matches %}
+                <tr>
+                    <td>{{ match.donor.name }} (Age: {{ match.donor.age }})</td>
+                    <td>{{ match.recipient.name }} (Age: {{ match.recipient.age }})</td>
+                    <td>{{ match.donor.organ }}</td>
+                    <td>{{ match.donor.blood_group }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No matches found yet.</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>All Donors</h3>
+    <ul>
+        {% for donor in donors %}
+            <li>{{ donor.name }} - Age: {{ donor.age }}, Blood Group: {{ donor.blood_group }}, Organ: {{ donor.organ }}</li>
+        {% empty %}
+            <li>No donors registered.</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h3>All Recipients</h3>
+    <ul>
+        {% for recipient in recipients %}
+            <li>{{ recipient.name }} - Age: {{ recipient.age }}, Blood Group: {{ recipient.blood_group }}, Organ Needed: {{ recipient.organ }}</li>
+        {% empty %}
+            <li>No recipients registered.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

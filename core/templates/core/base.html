@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organ Donation System</title>
+</head>
+<body>
+    <header>
+        <h1>Organ Donation Management System</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a> |
+            <a href="{% url 'register_donor' %}">Register Donor</a> |
+            <a href="{% url 'register_recipient' %}">Register Recipient</a> |
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
